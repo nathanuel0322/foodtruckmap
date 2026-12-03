@@ -5,3 +5,7 @@ Vite + React + TypeScript app (mapbox-gl, react-map-gl). Scripts: `npm run dev`,
 ## Dependency notes
 - `package.json` `overrides` pins `esbuild` to `^0.25.0` to fix GHSA-67mh-4wv8-2f99 (Vite 5 bundles esbuild 0.21.x). Keep it until Vite is upgraded to a version that depends on a patched esbuild.
 - Remaining `npm audit` findings for `vite <=6.4.2` need a breaking upgrade to Vite 8; deferred.
+
+## Pull requests
+
+- No pull requests. I'm the only programmer here, so never open, offer or suggest a PR. When work is ready, commit it, and push when I say.
