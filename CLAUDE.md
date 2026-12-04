@@ -8,4 +8,4 @@ Vite + React + TypeScript app (mapbox-gl, react-map-gl). Scripts: `npm run dev`,
 
 ## Pull requests
 
-- No pull requests. I'm the only programmer here, so never open, offer or suggest a PR. When work is ready, commit it, and push when I say.
+- No pull requests: I'm the only programmer here. When work is done, commit it without asking, but ask before pushing: a push to `master` deploys the live site (Cloudflare Pages).
