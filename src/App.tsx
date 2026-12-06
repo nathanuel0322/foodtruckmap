@@ -5,17 +5,9 @@ import Map, { Marker, MapRef } from "react-map-gl";
 import ReactGoogleAutocomplete from "react-google-autocomplete";
 import ReactSwitch from "react-switch";
 import { BsSun, BsMoon } from "react-icons/bs";
-import { useTransition, animated } from "react-spring";
+import { useTransition, animated } from "@react-spring/web";
 import mapboxgl from "mapbox-gl";
-
-interface Place {
-    objectid: string;
-    latitude: string;
-    longitude: string;
-    applicant: string;
-    address: string;
-    fooditems: string;
-}
+import { Place, placesWithinBounds } from "./places";
 
 function App() {
     const [places, setPlaces] = useState<Place[]>([]);
@@ -76,11 +68,7 @@ function App() {
     useEffect(() => {
         // whenever map is changed, check to see if the latitude and longitude of each place is within the bounds of the map, display if it is
         if (mapReady) {
-            const placesWithinBounds = places.filter((place) =>
-                mapstats?.bounds.contains([parseFloat(place.longitude), parseFloat(place.latitude)])
-            );
-            // console.log("places within bounds are: ", placesWithinBounds)
-            setFilteredplaces(placesWithinBounds);
+            if (mapstats) setFilteredplaces(placesWithinBounds(places, mapstats.bounds));
         }
     }, [mapReady, mapstats, places]);
 

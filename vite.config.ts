@@ -4,8 +4,8 @@ import svgr from "vite-plugin-svgr";
 
 export default defineConfig({
     plugins: [react(), svgr()],
-    css: {
-        devSourcemap: true,
+    dev: {
+        sourcemap: { css: true },
     },
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx"],
