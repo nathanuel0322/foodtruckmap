@@ -7,6 +7,10 @@ export default defineConfig({
     dev: {
         sourcemap: { css: true },
     },
+    legacy: {
+        // react-google-autocomplete is CJS with `exports.default`; Vite 8's default interop double-wraps it.
+        inconsistentCjsInterop: true,
+    },
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx"],
     },

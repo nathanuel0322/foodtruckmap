@@ -40,7 +40,7 @@ function App() {
     };
 
     useEffect(() => {
-        fetch("https://data.sfgov.org/resource/rqzj-sfat.json")
+        fetch("https://data.sf.gov/resource/rqzj-sfat.json")
             .then((response) => response.json())
             .then((data) => {
                 setPlaces(data.filter((place: Place) => parseFloat(place.latitude) > 0));
